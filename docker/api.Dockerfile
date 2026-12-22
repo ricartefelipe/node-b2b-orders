@@ -28,8 +28,9 @@ RUN for i in 1 2 3; do \
 FROM node@sha256:c61d3350ca158f233d0089b94230c2225bbad04cf25d7c7b9f7dd1a113ff8a75 AS runtime
 
 # Resiliente a falhas de DNS/rede durante o build; esgotadas as tentativas, falha.
+# O upgrade traz as correções do Alpine publicadas depois da base fixada (busybox, por exemplo).
 RUN for i in 1 2 3; do \
-        apk update && apk add --no-cache curl openssl && break; \
+        apk update && apk upgrade --no-cache && apk add --no-cache curl openssl && break; \
         if [ "$i" = 3 ]; then echo "apk add falhou em $i tentativas" >&2; exit 1; fi; \
         sleep 10; \
     done
