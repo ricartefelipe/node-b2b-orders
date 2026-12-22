@@ -101,7 +101,8 @@
     "brace-expansion@^1": "1.1.21",
     "js-yaml": "4.3.2",
     "fastify": "5.12.7",
-    "@opentelemetry/sdk-trace-base": "2.10.0"
+    "@opentelemetry/sdk-trace-base": "2.10.0",
+    "cross-spawn": "7.1.2"
   },
   "prisma": {
     "seed": "node dist/prisma/seed.js"

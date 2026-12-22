@@ -1,6 +1,6 @@
 # Worker service — same build as API, different entrypoint
-# node:22-alpine
-FROM node@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914 AS build
+# node:22.24.0-alpine3.24
+FROM node@sha256:c61d3350ca158f233d0089b94230c2225bbad04cf25d7c7b9f7dd1a113ff8a75 AS build
 
 WORKDIR /app
 
@@ -24,14 +24,15 @@ RUN for i in 1 2 3; do \
     done
 
 # ---
-# node:22-alpine
-FROM node@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914 AS runtime
+# node:22.24.0-alpine3.24
+FROM node@sha256:c61d3350ca158f233d0089b94230c2225bbad04cf25d7c7b9f7dd1a113ff8a75 AS runtime
 
 WORKDIR /app
 
 RUN addgroup -g 2000 app && adduser -u 2000 -G app -D app
 
-RUN apk add --no-cache openssl
+# O upgrade traz as correções do Alpine publicadas depois da base fixada (busybox, por exemplo).
+RUN apk upgrade --no-cache && apk add --no-cache openssl
 
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
